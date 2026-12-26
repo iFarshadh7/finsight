@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FinSight - پلتفرم متن‌باز تحلیل و پیش‌بینی بازار رمزارز">
+    <title>FinSight | داشبورد تحلیل بازار</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        <span class="brand-icon">F</span>
+        <div>
+            <h2>FinSight</h2>
+            <small>هوش مالی و تحلیل بازار</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#" class="nav-link active">داشبورد</a>
+        <a href="#markets" class="nav-link">بازارها</a>
+        <a href="#performance" class="nav-link">عملکرد دارایی‌ها</a>
+        <a href="#asset-analysis" class="nav-link">تحلیل تکنیکال</a>
+        <a href="#ml-dashboard" class="nav-link">یادگیری ماشین</a>
+        <a href="#backtest-dashboard" class="nav-link">بک‌تست</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <span>پروژه متن‌باز</span>
+        <small>نسخه 0.1.0</small>
+    </div>
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>نمای کلی بازار</h1>
+            <p>وضعیت بازار رمزارزها را در یک نگاه بررسی کنید.</p>
+        </div>
+        <button id="refresh-btn">↻ بروزرسانی اطلاعات</button>
+    </header>
+
+    <section class="summary-grid">
+        <article class="summary-card">
+            <span>دارایی‌های تحت پوشش</span>
+            <h2 id="asset-count">--</h2>
+            <small>بازارهای پشتیبانی‌شده</small>
+        </article>
+
+        <article class="summary-card">
+            <span>دارایی‌های در دسترس</span>
+            <h2 id="available-count">--</h2>
+            <small>داده‌های دریافت‌شده</small>
+        </article>
+
+        <article class="summary-card">
+            <span>بهترین عملکرد</span>
+            <h2 id="top-performer">--</h2>
+            <small id="top-return">در انتظار دریافت اطلاعات</small>
+        </article>
+
+        <article class="summary-card">
+            <span>وضعیت اتصال</span>
+            <h2 id="market-status">--</h2>
+            <small id="last-updated">هنوز بروزرسانی نشده</small>
+        </article>
+    </section>
+
+    <section id="markets" class="panel">
+        <div class="section-header">
+            <div>
+                <h2>اطلاعات بازار</h2>
+                <p>قیمت و شاخص‌های تکنیکال دارایی‌ها</p>
+            </div>
+            <span id="api-status" class="status">در حال اتصال...</span>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>دارایی</th>
+                        <th>آخرین قیمت (USDT)</th>
+                        <th>بازده کل</th>
+                        <th>بازده آخرین دوره</th>
+                        <th>RSI</th>
+                        <th>نوسان سالانه</th>
+                    </tr>
+                </thead>
+                <tbody id="market-table">
+                    <tr><td colspan="6">در حال دریافت اطلاعات...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="performance" class="panel">
+        <div class="section-header">
+            <div>
+                <h2>مقایسه عملکرد دارایی‌ها</h2>
+                <p>بازده تجمعی دارایی‌ها</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="performance-chart"></canvas>
+        </div>
+    </section>
+
+    <section id="asset-analysis" class="panel">
+        <div class="section-header">
+            <div>
+                <h2>تحلیل تکنیکال اختصاصی</h2>
+                <p>بررسی قیمت، روند و شاخص‌های تکنیکال</p>
+            </div>
+        </div>
+
+        <div class="analysis-controls">
+            <div class="control-group">
+                <label for="asset-select">دارایی</label>
+                <select id="asset-select">
+                    <option value="BTCUSDT">Bitcoin (BTC)</option>
+                    <option value="ETHUSDT">Ethereum (ETH)</option>
+                    <option value="SOLUSDT">Solana (SOL)</option>
+                    <option value="BNBUSDT">BNB</option>
+                    <option value="XRPUSDT">XRP</option>
+                    <option value="ADAUSDT">Cardano (ADA)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="resolution-select">بازه زمانی</label>
+                <select id="resolution-select">
+                    <option value="60">۱ ساعته</option>
+                    <option value="240">۴ ساعته</option>
+                    <option value="D">روزانه</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="analysis-limit">تعداد کندل</label>
+                <select id="analysis-limit">
+                    <option value="100">۱۰۰</option>
+                    <option value="200" selected>۲۰۰</option>
+                    <option value="500">۵۰۰</option>
+                    <option value="1000">۱۰۰۰</option>
+                </select>
+            </div>
+
+            <button id="analyze-btn">تحلیل دارایی</button>
+        </div>
+
+        <div id="analysis-message" class="analysis-message">
+            برای مشاهده تحلیل، یک دارایی انتخاب کنید.
+        </div>
+
+        <div class="indicator-grid">
+            <article class="indicator-card">
+                <span>آخرین قیمت</span>
+                <h3 id="asset-price">--</h3>
+            </article>
+            <article class="indicator-card">
+                <span>RSI (14)</span>
+                <h3 id="asset-rsi">--</h3>
+                <small id="rsi-status">--</small>
+            </article>
+            <article class="indicator-card">
+                <span>MACD</span>
+                <h3 id="asset-macd">--</h3>
+                <small id="macd-status">--</small>
+            </article>
+            <article class="indicator-card">
+                <span>SMA 20</span>
+                <h3 id="asset-sma">--</h3>
+            </article>
+            <article class="indicator-card">
+                <span>EMA 20</span>
+                <h3 id="asset-ema">--</h3>
+            </article>
+            <article class="indicator-card">
+                <span>نوسان تاریخی سالانه</span>
+                <h3 id="asset-volatility">--</h3>
+            </article>
+        </div>
+
+        <div class="signal-panel">
+            <div>
+                <h3>ارزیابی قواعدمحور بازار</h3>
+                <p id="market-signal">در انتظار تحلیل</p>
+            </div>
+            <span id="signal-badge" class="signal-badge">--</span>
+        </div>
+
+        <div class="chart-section">
+            <h3>نمودار قیمت و میانگین‌های متحرک</h3>
+            <div class="analysis-chart-container">
+                <canvas id="asset-price-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <h3>شاخص قدرت نسبی (RSI)</h3>
+            <div class="analysis-chart-container">
+                <canvas id="asset-rsi-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <h3>شاخص MACD</h3>
+            <div class="analysis-chart-container">
+                <canvas id="asset-macd-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <h3>باندهای بولینگر</h3>
+            <div class="analysis-chart-container">
+                <canvas id="asset-bollinger-chart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        FinSight · پلتفرم متن‌باز هوش مالی و تحلیل بازار
+        <br>
+        داده‌ها صرفاً برای اهداف تحلیلی و آموزشی هستند.
+    </footer>
+
+</main>
+
+<script src="app.js"></script>
+<script src="ml.js"></script>
+<script src="backtest.js"></script>
+</body>
+</html>

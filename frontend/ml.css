@@ -1,0 +1,167 @@
+/* FinSight Machine Learning Dashboard */
+
+#ml-dashboard {
+    margin-top: 24px;
+}
+
+.ml-description {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.ml-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+    margin: 20px 0;
+}
+
+.ml-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ml-control label {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.ml-control select {
+    background: #0b1323;
+    color: #e2e8f0;
+    border: 1px solid #26344d;
+    border-radius: 8px;
+    padding: 10px 14px;
+    min-width: 140px;
+    outline: none;
+}
+
+#ml-analyze-btn {
+    background: #38bdf8;
+    color: #082032;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#ml-analyze-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.ml-message {
+    background: #0b1323;
+    border: 1px solid #26344d;
+    padding: 12px;
+    border-radius: 8px;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.ml-message.error {
+    color: #f87171;
+}
+
+.ml-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ml-metric {
+    background: #162033;
+    border: 1px solid #26344d;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.ml-metric span {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.ml-metric strong {
+    display: block;
+    color: #e2e8f0;
+    font-size: 23px;
+    direction: ltr;
+    text-align: right;
+}
+
+.ml-metric small {
+    display: block;
+    color: #64748b;
+    margin-top: 8px;
+    font-size: 11px;
+}
+
+.ml-positive {
+    color: #22c55e !important;
+}
+
+.ml-negative {
+    color: #ef4444 !important;
+}
+
+.ml-warning {
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    color: #fbbf24;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 24px;
+}
+
+.ml-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ml-chart-card {
+    background: #0f192a;
+    border: 1px solid #26344d;
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+}
+
+.ml-chart-card h3 {
+    color: #e2e8f0;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.ml-chart-wrapper {
+    position: relative;
+    height: 320px;
+    direction: ltr;
+}
+
+.ml-chart-caption {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+@media (max-width: 850px) {
+    .ml-chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ml-chart-wrapper {
+        height: 260px;
+    }
+}
